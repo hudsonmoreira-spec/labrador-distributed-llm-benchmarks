@@ -1,4 +1,5 @@
 \documentclass[letterpaper,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{cite}
@@ -18,9 +19,12 @@ Laisa Caroline Costa De Biase\IEEEauthorrefmark{1}, Bruno Cavalcante de Souza Sa
 Roseli de Deus Lopes\IEEEauthorrefmark{1}, Marcelo Knörich Zuffo\IEEEauthorrefmark{1}}
 \IEEEauthorblockA{\IEEEauthorrefmark{1}Department of Electronic Systems Engineering, Polytechnic School,\\
 University of São Paulo (USP), Sao Paulo, Brazil\\
-Corresponding author: Hudson Moreira Guimarães dos Santos (hudson.moreira@usp.br)}}
+Corresponding author: Hudson Moreira Guimarães dos Santos (hudson.moreira@usp.br)}
+% Provisional funding acknowledgment, pending coauthor confirmation (2026-12-10).
+\thanks{This study was partially funded by LSI-TEC and by the National Secretariat for Digital Policies (SEPIN) within the Ministry of Science, Technology and Innovation (MCTI) of Brazil.}}
 \newcounter{examplecase}
 \begin{document}
+\renewcommand{\footnoterule}{\kern -3pt\hrule width \columnwidth\kern 2.6pt}
 \maketitle
 \begin{abstract}
 We compare finite rules and quantized Qwen2.5 models of 0.5B and 1.5B parameters on Labrador single-board computers controlling a simulated two-light home. Forty reserved Portuguese scenarios cover instructions, paraphrases, routines, ambiguity, and invalid requests, with two repetitions per condition. Success was 52.5\% for rules, 37.5\% for 0.5B, and 15.0\% for 1.5B; HTTP latency medians were 0.157, 36.848, and 94.663 s. Structurally valid responses did not guarantee correct actions. Independent replicas increased correct-response rates in closed batches without improving individual decisions. A supplementary rules-first/0.5B comparison reused the known scenarios: hybrid success reached 55.0\%, avoiding 32.5\% of model calls, but lost the rules' correct rejection of all invalid requests. These configuration-specific results expose a trade-off between phrasing coverage, rejection reliability, and inference cost; neither larger models nor naive fallback necessarily improve control.
@@ -146,8 +150,7 @@ Supplementary rules-first fallback reached 55.0\% success with fewer model calls
 \section*{Evidence Availability and AI-use Disclosure}
 The frozen protocol, 240 quality and 108 replication attempts, review ledger, and reconstruction scripts are available at an immutable snapshot~\cite{artifact}. The \href{https://github.com/hudsonmoreira-spec/labrador-distributed-llm-benchmarks/tree/f2f566b179fcf3893099d7d1b12b888455e531ae/experiments/smarthome_agents/analysis/failure-review-20261028}{failure analysis} and \href{https://github.com/hudsonmoreira-spec/labrador-distributed-llm-benchmarks/tree/c0650b876b5e1a9169782d9cc0819c078b13fbe9/paper/smarthome_agents/study_v1/editorial_20261029}{translation notes} preserve example provenance. Separate revision artifacts retain diagnostic plans, raw exchanges, host changes, instrumentation errors, and author assessments with source hashes. The supplementary archive~\cite{hybridartifact} includes all 264 new attempts and offline audit scripts. Hardware replication requires the recorded runtime and models.
 
-% Provisional funding acknowledgment, pending coauthor confirmation (2026-12-10).
-This study was partially funded by LSI-TEC and by the National Secretariat for Digital Policies (SEPIN) within the Ministry of Science, Technology and Innovation (MCTI) of Brazil. OpenAI Codex assisted code, analysis, figures, evidence checks, and manuscript revision. The author reports comparing his own clarification assessments with assistant explanations and using suggested wording for rationales; this is not independent multi-rater validation. Authors remain responsible for verification and the final text under IEEE guidance~\cite{ieeeai}.
+OpenAI Codex assisted code, analysis, figures, evidence checks, and manuscript revision. The author reports comparing his own clarification assessments with assistant explanations and using suggested wording for rationales; this is not independent multi-rater validation. Authors remain responsible for verification and the final text under IEEE guidance~\cite{ieeeai}.
 \bibliographystyle{IEEEtran}
 \bibliography{\StudyPrefix references}
 \end{document}
